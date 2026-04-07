@@ -16,9 +16,9 @@ run: all
 	./$(TARGET) > output/render.ppm
 	@echo "Saved to output/render.ppm"
 
-# Convert to PNG (requires ImageMagick)
+# Convert to PNG (uses built-in macOS sips — no deps needed)
 png: run
-	convert output/render.ppm output/render.png
+	sips -s format png output/render.ppm --out output/render.png
 	@echo "Saved to output/render.png"
 
 clean:
